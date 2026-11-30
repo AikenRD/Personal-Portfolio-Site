@@ -358,3 +358,34 @@ address a {
         padding: var(--space-4);
     }
 }
+
+
+/* Milestone 4: keyboard-accessible project details interaction. */
+.details-button {
+    min-height: 44px;
+    margin-top: var(--space-1);
+    padding: 10px var(--space-2);
+    border: 2px solid var(--navy);
+    border-radius: 8px;
+    background: var(--gold);
+    color: var(--navy);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.details-button:hover {
+    background: var(--pale-gold);
+}
+
+.details-button:focus-visible {
+    outline: 4px solid var(--gold);
+    outline-offset: 4px;
+}
+
+.project-details {
+    margin-top: var(--space-2);
+    padding: var(--space-2);
+    border-left: 5px solid var(--gold);
+    background: var(--white);
+}

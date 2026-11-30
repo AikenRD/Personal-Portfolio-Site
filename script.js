@@ -44,3 +44,18 @@ if (form) {
         });
     });
 }
+
+
+// Milestone 4 DOM interaction: expand or collapse project details.
+const detailsButton = document.querySelector(".details-button");
+
+if (detailsButton) {
+    const detailsPanel = document.querySelector("#cybersecurity-details");
+
+    detailsButton.addEventListener("click", () => {
+        const isExpanded = detailsButton.getAttribute("aria-expanded") === "true";
+        detailsButton.setAttribute("aria-expanded", String(!isExpanded));
+        detailsPanel.hidden = isExpanded;
+        detailsButton.textContent = isExpanded ? "Show Details" : "Hide Details";
+    });
+}

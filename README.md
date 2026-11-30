@@ -39,3 +39,10 @@ Each listed combination exceeds the WCAG AA requirement of 4.5:1 for normal text
 ## Accessibility Testing Note
 
 Automated tools cannot confirm every accessibility requirement, so the site should also be tested with keyboard-only navigation, browser zoom, and a screen reader.
+
+
+## Milestone 4: JavaScript Interactions
+
+- **DOM interaction:** The Cybersecurity Lab Collection on the Projects page includes a keyboard-accessible Show Details / Hide Details button built with `querySelector()` and `addEventListener()`. It updates `aria-expanded` and visibly reveals or hides additional project context without reloading the page.
+- **Form validation:** The About and Contact page prevents an invalid contact form from submitting, displays accessible inline error messages, sets `aria-invalid`, moves focus to the first invalid field, and clears errors as the user corrects each field.
+- All JavaScript is stored in `script.js`; no inline `onclick` attributes are used.
