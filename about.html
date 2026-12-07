@@ -62,6 +62,12 @@
                         <p id="email-hint" class="field-hint">Campus email: aresendedias@my.campus.edu</p>
                         <p id="email-error" class="error-message" hidden>Please enter a valid email address.</p>
                     </div>
+
+                    <div class="form-field">
+                        <label for="subject">Subject <span aria-hidden="true">*</span></label>
+                        <input id="subject" name="subject" type="text" required aria-describedby="subject-error">
+                        <p id="subject-error" class="error-message" hidden>Please enter a subject.</p>
+                    </div>
                 </fieldset>
 
                 <div class="form-field">
@@ -72,6 +78,13 @@
 
                 <button type="submit">Send message</button>
             </form>
+
+            <section class="api-demo" aria-labelledby="api-heading">
+                <h3 id="api-heading">Public API Demonstration</h3>
+                <p>This bonus feature retrieves a sample task from JSONPlaceholder without reloading the page.</p>
+                <button id="load-api-result" type="button">Load sample task</button>
+                <p id="api-result" class="api-result" role="status" aria-live="polite">No API result loaded yet.</p>
+            </section>
         </section>
     </main>
 

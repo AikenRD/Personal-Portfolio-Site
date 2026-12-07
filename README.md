@@ -44,5 +44,6 @@ Automated tools cannot confirm every accessibility requirement, so the site shou
 ## Milestone 4: JavaScript Interactions
 
 - **DOM interaction:** The Cybersecurity Lab Collection on the Projects page includes a keyboard-accessible Show Details / Hide Details button built with `querySelector()` and `addEventListener()`. It updates `aria-expanded` and visibly reveals or hides additional project context without reloading the page.
-- **Form validation:** The About and Contact page prevents an invalid contact form from submitting, displays accessible inline error messages, sets `aria-invalid`, moves focus to the first invalid field, and clears errors as the user corrects each field.
+- **Form validation:** The About and Contact page validates four labeled fields (name, email, subject, and message), prevents an invalid form from submitting, displays accessible inline error messages, checks the email format, sets `aria-invalid`, moves focus to the first invalid field, and clears errors as the user corrects each field.
+- **Public API bonus:** A button uses `fetch()` to request a sample task from JSONPlaceholder, displays the result in an `aria-live` region, checks `response.ok`, and provides a visible fallback message through `catch` when the request fails.
 - All JavaScript is stored in `script.js`; no inline `onclick` attributes are used.

@@ -5,6 +5,7 @@ if (form) {
     const fields = [
         { input: document.querySelector("#name"), error: document.querySelector("#name-error") },
         { input: document.querySelector("#email"), error: document.querySelector("#email-error") },
+        { input: document.querySelector("#subject"), error: document.querySelector("#subject-error") },
         { input: document.querySelector("#message"), error: document.querySelector("#message-error") }
     ];
 
@@ -42,6 +43,38 @@ if (form) {
             input.removeAttribute("aria-invalid");
             error.hidden = true;
         });
+    });
+}
+
+
+// Bonus API interaction: retrieve a sample task and display it in the page.
+const apiButton = document.querySelector("#load-api-result");
+
+if (apiButton) {
+    const apiResult = document.querySelector("#api-result");
+
+    apiButton.addEventListener("click", async () => {
+        apiButton.disabled = true;
+        apiResult.className = "api-result loading";
+        apiResult.textContent = "Loading a sample task...";
+
+        try {
+            const response = await fetch("https://jsonplaceholder.typicode.com/todos/1");
+
+            if (!response.ok) {
+                throw new Error(`API request failed with status ${response.status}.`);
+            }
+
+            const task = await response.json();
+            apiResult.className = "api-result success";
+            apiResult.textContent = `Sample task: ${task.title}`;
+        } catch (error) {
+            apiResult.className = "api-result error";
+            apiResult.textContent = "The sample task could not be loaded. Please try again.";
+            console.error(error);
+        } finally {
+            apiButton.disabled = false;
+        }
     });
 }
 
